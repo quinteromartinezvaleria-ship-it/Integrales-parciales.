@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Fracciones Parciales</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h1{
+    text-align:center;
+    color:#1a73e8;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    margin:10px 0;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    background:#1a73e8;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1557b0;
+}
+
+#resultado{
+    margin-top:20px;
+    padding:15px;
+    background:#eef3ff;
+    border-radius:8px;
+    word-wrap:break-word;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Integrales por Fracciones Parciales</h1>
+
+<p>Ejemplos:</p>
+
+<ul>
+<li>1/(x^2-1)</li>
+<li>(3*x+5)/((x+1)*(x+2))</li>
+<li>(x+2)/(x^2+3*x+2)</li>
+<li>(2*x+1)/(x^2-4)</li>
+</ul>
+
+<input
+id="expresion"
+placeholder="Escribe la función racional">
+
+<button onclick="resolver()">
+Resolver Integral
+</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@latest/nerdamer.core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@latest/Algebra.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@latest/Calculus.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@latest/Solve.js"></script>
+
+<script>
+
+function resolver(){
+
+    const expr =
+    document.getElementById("expresion").value.trim();
+
+    try{
+
+        const integral =
+        nerdamer.integrate(expr,'x').toString();
+
+        document.getElementById("resultado").innerHTML =
+        `
+        <h3>Resultado</h3>
+
+        <p>
+        ∫(${expr}) dx
+        </p>
+
+        <p>
+        <strong>${integral} + C</strong>
+        </p>
+        `;
+
+    }
+    catch(error){
+
+        document.getElementById("resultado").innerHTML =
+        `
+        <b>Error:</b>
+        No se pudo resolver la integral.
+        Verifica la sintaxis.
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
